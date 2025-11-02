@@ -62,7 +62,10 @@ export function DashboardCard({
             </div>
           ) : (
             <>
-              <p className="text-3xl font-bold text-foreground group-hover:text-primary-glow transition-colors duration-300">
+              <p className={cn(
+                "font-bold text-foreground group-hover:text-primary-glow transition-colors duration-300",
+                typeof value === "string" && value.length > 20 ? "text-lg" : "text-3xl"
+              )}>
                 {value}
               </p>
               
