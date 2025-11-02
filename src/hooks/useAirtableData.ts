@@ -77,15 +77,27 @@ export function useAirtableData() {
 
       const data: AirtableResponse = await response.json();
       
-      // Process Airtable data - adjust field names based on your table structure
-      const record = data.records[0];
+      // Find the record with complete data (skip records with empty fields)
+      const recordWithData = data.records.find(record => 
+        record.fields.Leads || record.fields.Apointments || record.fields.Sales
+      );
+
+      if (!recordWithData) {
+        throw new Error("No se encontraron datos en Airtable");
+      }
+
+      const fields = recordWithData.fields;
+      
+      // Process Airtable data - convert strings to numbers and extract values
       const processedMetrics: BusinessMetrics = {
-        leads: record?.fields.Leads || 0,
-        appointments: record?.fields.Appointments || 0,
-        presentations: record?.fields.Presentations || 0,
-        sales: record?.fields.Sales || 0,
-        conversionRate: record?.fields.ConversionRate || 0,
-        coreFocus: record?.fields.CoreFocus || "No data"
+        leads: parseInt(fields.Leads as string) || 0,
+        appointments: parseInt(fields.Apointments as string) || 0,
+        presentations: parseInt(fields.Presentation as string) || 0,
+        sales: parseInt(fields.Sales as string) || 0,
+        conversionRate: typeof fields["Conversion rate"] === 'number' 
+          ? fields["Conversion rate"] * 100 
+          : 0,
+        coreFocus: (fields["Core Focus"] as any)?.value || "No data"
       };
       
       setMetrics(processedMetrics);
