@@ -6,8 +6,10 @@ import {
   Percent, 
   Target,
   RefreshCw,
-  ExternalLink
+  ExternalLink,
+  Settings as SettingsIcon
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { DashboardCard } from "@/components/DashboardCard";
 import { VoiceAgent } from "@/components/VoiceAgent";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ import { useAirtableData } from "@/hooks/useAirtableData";
 import { toast } from "@/hooks/use-toast";
 
 const Index = () => {
+  const navigate = useNavigate();
   const { metrics, loading, error, refresh, airtableUrl } = useAirtableData();
 
   const handleRefresh = () => {
@@ -45,6 +48,16 @@ const Index = () => {
             </div>
             
             <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => navigate("/settings")}
+                className="border-card-border hover:bg-card-hover"
+              >
+                <SettingsIcon className="mr-2 h-4 w-4" />
+                Configuración
+              </Button>
+              
               <Button
                 variant="outline"
                 size="sm"

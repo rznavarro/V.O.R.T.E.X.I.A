@@ -43,31 +43,67 @@ export function useAirtableData() {
       setLoading(true);
       setError(null);
 
-      // In a real implementation, this would require:
-      // 1. Airtable API key
-      // 2. Base ID and table name
-      // 3. Proper CORS handling (backend proxy)
+      // Get credentials from localStorage
+      const token = localStorage.getItem("airtable_token");
+      const baseId = localStorage.getItem("airtable_base_id");
+      const tableName = localStorage.getItem("airtable_table_name");
+
+      if (!token || !baseId || !tableName) {
+        // Use mock data if credentials are not configured
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        const mockData = fetchMockData();
+        setMetrics(mockData);
+        
+        toast({
+          title: "Usando datos de demostración",
+          description: "Configura tu token de Airtable en Configuración para ver datos reales",
+        });
+        return;
+      }
+
+      // Fetch real data from Airtable
+      const response = await fetch(
+        `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(tableName)}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Airtable API error: ${response.status}`);
+      }
+
+      const data: AirtableResponse = await response.json();
       
-      // For now, we'll simulate the data fetch
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API delay
+      // Process Airtable data - adjust field names based on your table structure
+      const record = data.records[0];
+      const processedMetrics: BusinessMetrics = {
+        leads: record?.fields.Leads || 0,
+        appointments: record?.fields.Appointments || 0,
+        presentations: record?.fields.Presentations || 0,
+        sales: record?.fields.Sales || 0,
+        conversionRate: record?.fields.ConversionRate || 0,
+        coreFocus: record?.fields.CoreFocus || "No data"
+      };
       
-      const mockData = fetchMockData();
-      setMetrics(mockData);
+      setMetrics(processedMetrics);
       
       toast({
-        title: "Data Updated",
-        description: "Business metrics refreshed successfully",
+        title: "Datos actualizados",
+        description: "Métricas sincronizadas con Airtable exitosamente",
       });
       
     } catch (err) {
-      const errorMessage = "Failed to fetch data from Airtable. Using demo data.";
+      const errorMessage = "Error al conectar con Airtable. Verifica tu configuración.";
       setError(errorMessage);
       
       // Fallback to mock data
       setMetrics(fetchMockData());
       
       toast({
-        title: "Connection Issue",
+        title: "Error de conexión",
         description: errorMessage,
         variant: "destructive",
       });
