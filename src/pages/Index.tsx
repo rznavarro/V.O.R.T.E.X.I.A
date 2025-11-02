@@ -1,0 +1,149 @@
+import { 
+  Users, 
+  Calendar, 
+  Presentation, 
+  TrendingUp, 
+  Percent, 
+  Target,
+  RefreshCw,
+  ExternalLink
+} from "lucide-react";
+import { DashboardCard } from "@/components/DashboardCard";
+import { VoiceAgent } from "@/components/VoiceAgent";
+import { Button } from "@/components/ui/button";
+import { useAirtableData } from "@/hooks/useAirtableData";
+import { toast } from "@/hooks/use-toast";
+
+const Index = () => {
+  const { metrics, loading, error, refresh, airtableUrl } = useAirtableData();
+
+  const handleRefresh = () => {
+    refresh();
+    toast({
+      title: "Refreshing...",
+      description: "Updating business metrics from Airtable",
+    });
+  };
+
+  const openAirtable = () => {
+    window.open(airtableUrl, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-background">
+      {/* Header */}
+      <header className="border-b border-card-border bg-card/50 backdrop-blur-sm">
+        <div className="container mx-auto px-4 py-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+                Business Dashboard
+              </h1>
+              <p className="text-muted-foreground mt-1">
+                Real-time metrics from Airtable
+              </p>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={openAirtable}
+                className="border-card-border hover:bg-card-hover"
+              >
+                <ExternalLink className="mr-2 h-4 w-4" />
+                View Airtable
+              </Button>
+              
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRefresh}
+                disabled={loading}
+                className="border-card-border hover:bg-card-hover"
+              >
+                <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                Refresh
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Dashboard */}
+      <main className="container mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Metrics Cards */}
+          <DashboardCard
+            title="Leads"
+            value={metrics?.leads || 0}
+            change="+12% this month"
+            changeType="positive"
+            icon={Users}
+            loading={loading}
+          />
+          
+          <DashboardCard
+            title="Appointments"
+            value={metrics?.appointments || 0}
+            change="+8% this month"
+            changeType="positive"
+            icon={Calendar}
+            loading={loading}
+          />
+          
+          <DashboardCard
+            title="Presentations"
+            value={metrics?.presentations || 0}
+            change="+5% this month"
+            changeType="positive"
+            icon={Presentation}
+            loading={loading}
+          />
+          
+          <DashboardCard
+            title="Sales"
+            value={metrics?.sales || 0}
+            change="+15% this month"
+            changeType="positive"
+            icon={TrendingUp}
+            loading={loading}
+          />
+          
+          <DashboardCard
+            title="Conversion Rate"
+            value={metrics?.conversionRate ? `${metrics.conversionRate}%` : "0%"}
+            change="+2.3% this month"
+            changeType="positive"
+            icon={Percent}
+            loading={loading}
+          />
+          
+          <DashboardCard
+            title="Core Focus"
+            value={metrics?.coreFocus || "Loading..."}
+            icon={Target}
+            loading={loading}
+          />
+        </div>
+
+        {/* Voice Agent Section */}
+        <div className="mt-8">
+          <VoiceAgent 
+            metrics={metrics}
+            className="max-w-md mx-auto"
+          />
+        </div>
+
+        {/* Status Messages */}
+        {error && (
+          <div className="mt-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg max-w-2xl mx-auto">
+            <p className="text-destructive text-center">{error}</p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Index;
