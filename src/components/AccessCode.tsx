@@ -29,14 +29,14 @@ export const AccessCode = ({ onAccessGranted }: AccessCodeProps) => {
 
   return (
     <div className="min-h-screen bg-gradient-background flex items-center justify-center">
-      <div className="bg-card border border-card-border rounded-2xl p-8 max-w-md w-full mx-4 shadow-elegant">
+      <div className="bg-card border border-card-border rounded-2xl p-8 max-w-md w-full mx-4 shadow-card">
         <div className="flex flex-col items-center mb-8">
           <img 
             src={vortexiaLogo} 
             alt="Vortexia Logo" 
             className="w-24 h-24 object-contain mb-4"
           />
-          <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <h1 className="text-4xl font-serif font-semibold text-primary">
             vortexia
           </h1>
         </div>
