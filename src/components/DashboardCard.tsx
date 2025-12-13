@@ -24,9 +24,9 @@ export function DashboardCard({
   const getChangeColor = () => {
     switch (changeType) {
       case "positive":
-        return "text-green-400";
+        return "text-primary";
       case "negative":
-        return "text-red-400";
+        return "text-destructive";
       default:
         return "text-muted-foreground";
     }
@@ -51,7 +51,7 @@ export function DashboardCard({
         </div>
         
         <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+          <p className="text-sm font-sans font-medium text-muted-foreground uppercase tracking-wider">
             {title}
           </p>
           

@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { DashboardCard } from "@/components/DashboardCard";
 import { VoiceAgent } from "@/components/VoiceAgent";
 import { AccessCode } from "@/components/AccessCode";
+import { MetricsCharts } from "@/components/MetricsCharts";
 import { Button } from "@/components/ui/button";
 import { useAirtableData } from "@/hooks/useAirtableData";
 import { toast } from "@/hooks/use-toast";
@@ -52,7 +53,7 @@ const Index = () => {
                 alt="Vortexia Logo" 
                 className="w-10 h-10 object-contain"
               />
-              <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+              <h1 className="text-3xl font-serif font-semibold text-primary">
                 vortexia
               </h1>
             </div>
@@ -149,6 +150,9 @@ const Index = () => {
             loading={loading}
           />
         </div>
+
+        {/* Charts Section */}
+        <MetricsCharts metrics={metrics} />
 
         {/* Voice Agent Section */}
         <div className="mt-8">
