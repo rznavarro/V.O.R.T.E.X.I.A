@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { 
   Users, 
   Calendar, 
@@ -12,13 +13,20 @@ import {
 import { useNavigate } from "react-router-dom";
 import { DashboardCard } from "@/components/DashboardCard";
 import { VoiceAgent } from "@/components/VoiceAgent";
+import { AccessCode } from "@/components/AccessCode";
 import { Button } from "@/components/ui/button";
 import { useAirtableData } from "@/hooks/useAirtableData";
 import { toast } from "@/hooks/use-toast";
+import vortexiaLogo from "@/assets/vortexia-logo.webp";
 
 const Index = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const navigate = useNavigate();
   const { metrics, loading, error, refresh, airtableUrl } = useAirtableData();
+
+  if (!isAuthenticated) {
+    return <AccessCode onAccessGranted={() => setIsAuthenticated(true)} />;
+  }
 
   const handleRefresh = () => {
     refresh();
@@ -38,13 +46,15 @@ const Index = () => {
       <header className="border-b border-card-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
-            <div>
+            <div className="flex items-center gap-3">
+              <img 
+                src={vortexiaLogo} 
+                alt="Vortexia Logo" 
+                className="w-10 h-10 object-contain"
+              />
               <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-                Business Dashboard
+                vortexia
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Real-time metrics from Airtable
-              </p>
             </div>
             
             <div className="flex items-center gap-3">
