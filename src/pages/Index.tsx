@@ -142,7 +142,10 @@ const Index = () => {
             icon={Percent}
             loading={loading}
           />
-          
+        </div>
+
+        {/* Foco Central - Full Width */}
+        <div className="mt-6">
           <DashboardCard
             title="Foco Central"
             value={metrics?.focoCentral || "Cargando..."}
