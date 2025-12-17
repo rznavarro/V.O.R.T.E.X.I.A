@@ -99,53 +99,53 @@ const Index = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Metrics Cards */}
           <DashboardCard
-            title="Leads"
-            value={metrics?.leads || 0}
-            change="+12% this month"
+            title="Interesados"
+            value={metrics?.interesados || 0}
+            change="+12% este mes"
             changeType="positive"
             icon={Users}
             loading={loading}
           />
           
           <DashboardCard
-            title="Appointments"
-            value={metrics?.appointments || 0}
-            change="+8% this month"
+            title="Reuniones"
+            value={metrics?.reuniones || 0}
+            change="+8% este mes"
             changeType="positive"
             icon={Calendar}
             loading={loading}
           />
           
           <DashboardCard
-            title="Presentations"
-            value={metrics?.presentations || 0}
-            change="+5% this month"
+            title="Presentaciones"
+            value={metrics?.presentaciones || 0}
+            change="+5% este mes"
             changeType="positive"
             icon={Presentation}
             loading={loading}
           />
           
           <DashboardCard
-            title="Sales"
-            value={metrics?.sales || 0}
-            change="+15% this month"
+            title="Ventas"
+            value={metrics?.ventas || 0}
+            change="+15% este mes"
             changeType="positive"
             icon={TrendingUp}
             loading={loading}
           />
           
           <DashboardCard
-            title="Conversion Rate"
-            value={metrics?.conversionRate ? `${metrics.conversionRate}%` : "0%"}
-            change="+2.3% this month"
+            title="Tasa de Cierre"
+            value={metrics?.tasaCierre ? `${metrics.tasaCierre}%` : "0%"}
+            change="+2.3% este mes"
             changeType="positive"
             icon={Percent}
             loading={loading}
           />
           
           <DashboardCard
-            title="Core Focus"
-            value={metrics?.coreFocus || "Loading..."}
+            title="Foco Central"
+            value={metrics?.focoCentral || "Cargando..."}
             icon={Target}
             loading={loading}
           />
