@@ -11,12 +11,12 @@ interface AirtableResponse {
 }
 
 interface BusinessMetrics {
-  leads: number;
-  appointments: number;
-  presentations: number;
-  sales: number;
-  conversionRate: number;
-  coreFocus: string;
+  interesados: number;
+  reuniones: number;
+  presentaciones: number;
+  ventas: number;
+  tasaCierre: number;
+  focoCentral: string;
 }
 
 const AIRTABLE_VIEW_URL = "https://airtable.com/apptp357dlWiXaEjz/shrFDHxL5DrRf4e3R";
@@ -29,12 +29,12 @@ export function useAirtableData() {
   // Mock data for demo purposes since direct Airtable fetch has CORS limitations
   const fetchMockData = (): BusinessMetrics => {
     return {
-      leads: 147,
-      appointments: 89,
-      presentations: 56,
-      sales: 34,
-      conversionRate: 23.1,
-      coreFocus: "Q4 Growth Strategy"
+      interesados: 147,
+      reuniones: 89,
+      presentaciones: 56,
+      ventas: 34,
+      tasaCierre: 23.1,
+      focoCentral: "Estrategia Q4"
     };
   };
 
@@ -79,7 +79,7 @@ export function useAirtableData() {
       
       // Find the record with complete data (skip records with empty fields)
       const recordWithData = data.records.find(record => 
-        record.fields.Leads || record.fields.Apointments || record.fields.Sales
+        record.fields.Interesados || record.fields.Reuniones || record.fields.Ventas
       );
 
       if (!recordWithData) {
@@ -90,14 +90,14 @@ export function useAirtableData() {
       
       // Process Airtable data - convert strings to numbers and extract values
       const processedMetrics: BusinessMetrics = {
-        leads: parseInt(fields.Leads as string) || 0,
-        appointments: parseInt(fields.Apointments as string) || 0,
-        presentations: parseInt(fields.Presentation as string) || 0,
-        sales: parseInt(fields.Sales as string) || 0,
-        conversionRate: typeof fields["Conversion rate"] === 'number' 
-          ? fields["Conversion rate"] * 100 
+        interesados: parseInt(fields.Interesados as string) || 0,
+        reuniones: parseInt(fields.Reuniones as string) || 0,
+        presentaciones: parseInt(fields.Presentaciones as string) || 0,
+        ventas: parseInt(fields.Ventas as string) || 0,
+        tasaCierre: typeof fields["Tasa de Cierre"] === 'number' 
+          ? fields["Tasa de Cierre"] * 100 
           : 0,
-        coreFocus: (fields["Core Focus"] as any)?.value || "No data"
+        focoCentral: (fields["Foco central"] as any)?.value || fields["Foco central"] || "Sin datos"
       };
       
       setMetrics(processedMetrics);

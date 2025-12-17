@@ -3,11 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface MetricsChartsProps {
   metrics: {
-    leads: number;
-    appointments: number;
-    presentations: number;
-    sales: number;
-    conversionRate: number;
+    interesados: number;
+    reuniones: number;
+    presentaciones: number;
+    ventas: number;
+    tasaCierre: number;
   } | null;
 }
 
@@ -22,17 +22,17 @@ export const MetricsCharts = ({ metrics }: MetricsChartsProps) => {
   if (!metrics) return null;
 
   const pieData = [
-    { name: 'Leads', value: metrics.leads || 0 },
-    { name: 'Citas', value: metrics.appointments || 0 },
-    { name: 'Presentaciones', value: metrics.presentations || 0 },
-    { name: 'Ventas', value: metrics.sales || 0 },
+    { name: 'Interesados', value: metrics.interesados || 0 },
+    { name: 'Reuniones', value: metrics.reuniones || 0 },
+    { name: 'Presentaciones', value: metrics.presentaciones || 0 },
+    { name: 'Ventas', value: metrics.ventas || 0 },
   ];
 
   const lineData = [
-    { name: 'Leads', value: metrics.leads || 0 },
-    { name: 'Citas', value: metrics.appointments || 0 },
-    { name: 'Presentaciones', value: metrics.presentations || 0 },
-    { name: 'Ventas', value: metrics.sales || 0 },
+    { name: 'Interesados', value: metrics.interesados || 0 },
+    { name: 'Reuniones', value: metrics.reuniones || 0 },
+    { name: 'Presentaciones', value: metrics.presentaciones || 0 },
+    { name: 'Ventas', value: metrics.ventas || 0 },
   ];
 
   return (
