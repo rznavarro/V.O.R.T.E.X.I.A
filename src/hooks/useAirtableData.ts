@@ -95,9 +95,9 @@ export function useAirtableData() {
         presentaciones: parseInt(fields.Presentaciones as string) || 0,
         ventas: parseInt(fields.Ventas as string) || 0,
         tasaCierre: typeof fields["Tasa de Cierre"] === 'number' 
-          ? fields["Tasa de Cierre"] * 100 
-          : 0,
-        focoCentral: (fields["Foco central"] as any)?.value || fields["Foco central"] || "Sin datos"
+          ? Math.round(fields["Tasa de Cierre"] * 100)
+          : (parseFloat(fields["Tasa de Cierre"] as string) || 0),
+        focoCentral: (fields["Foco central"] as any)?.value || fields["Foco central"] || (fields["Foco Central"] as any)?.value || fields["Foco Central"] || "Sin datos"
       };
       
       setMetrics(processedMetrics);
