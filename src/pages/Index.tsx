@@ -136,7 +136,7 @@ const Index = () => {
           
           <DashboardCard
             title="Tasa de Cierre"
-            value={metrics?.tasaCierre ? `${metrics.tasaCierre}%` : "0%"}
+            value={metrics?.tasaCierre ? `${Math.round(metrics.tasaCierre)}%` : "0%"}
             change="+2.3% este mes"
             changeType="positive"
             icon={Percent}
