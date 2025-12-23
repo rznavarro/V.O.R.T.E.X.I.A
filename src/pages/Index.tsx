@@ -63,8 +63,8 @@ const Index = () => {
 
       {/* Main Dashboard */}
       <main className="container mx-auto px-4 py-4">
-        {/* Metrics Grid - Compact */}
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+        {/* Metrics Grid - 5 main metrics */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
           <DashboardCard
             title="Interesados"
             value={metrics?.interesados || 0}
@@ -95,20 +95,23 @@ const Index = () => {
             loading={loading}
             compact
           />
-          <DashboardCard
-            title="Foco"
-            value={metrics?.focoCentral || "..."}
-            loading={loading}
-            compact
-          />
         </div>
 
         {/* Charts Section */}
         <MetricsCharts metrics={metrics} />
 
+        {/* Foco Section */}
+        <div className="mt-3">
+          <DashboardCard
+            title="Foco Central"
+            value={metrics?.focoCentral || "..."}
+            loading={loading}
+          />
+        </div>
+
         {/* Voice Agent Section */}
         <div className="mt-4">
-          <VoiceAgent 
+          <VoiceAgent
             metrics={metrics}
             className="max-w-xs mx-auto"
           />
