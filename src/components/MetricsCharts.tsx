@@ -54,17 +54,17 @@ export const MetricsCharts = ({ metrics }: MetricsChartsProps) => {
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 mt-4">
+    <div className="grid grid-cols-1 gap-3 mt-4">
       {/* Funnel Chart */}
-      <Card className="bg-card border-border p-3">
+      <Card className="bg-card border-border p-3 w-2/3">
         <p className="text-xs font-medium text-muted-foreground mb-2">Embudo</p>
         <div className="flex flex-col items-center space-y-1">
           {funnelData.map((item, index) => {
-            const maxWidth = 100;
-            const minWidth = 50;
+            const maxWidth = 70;
+            const minWidth = 35;
             const widthStep = (maxWidth - minWidth) / (funnelData.length - 1);
             const width = maxWidth - (widthStep * index);
-            
+
             return (
               <div key={item.name} className="w-full flex flex-col items-center">
                 {index > 0 && (
@@ -93,37 +93,37 @@ export const MetricsCharts = ({ metrics }: MetricsChartsProps) => {
       </Card>
 
       {/* Line Chart */}
-      <Card className="bg-card border-border p-3">
+      <Card className="bg-card border-border p-3 w-2/3">
         <p className="text-xs font-medium text-muted-foreground mb-2">Conversión</p>
-        <ResponsiveContainer width="100%" height={140}>
+        <ResponsiveContainer width="100%" height={98}>
           <LineChart data={lineData}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(0, 0%, 20%)" />
-            <XAxis 
-              dataKey="name" 
+            <XAxis
+              dataKey="name"
               stroke="hsl(0, 0%, 60%)"
               style={{ fontSize: '9px' }}
               tick={{ fontSize: 9 }}
             />
-            <YAxis 
+            <YAxis
               stroke="hsl(0, 0%, 60%)"
               style={{ fontSize: '9px' }}
               tick={{ fontSize: 9 }}
               tickFormatter={(value) => formatNumber(value)}
               width={30}
             />
-            <Tooltip 
-              contentStyle={{ 
-                backgroundColor: 'hsl(0, 0%, 10%)', 
+            <Tooltip
+              contentStyle={{
+                backgroundColor: 'hsl(0, 0%, 10%)',
                 border: '1px solid hsl(0, 0%, 20%)',
                 borderRadius: '0.5rem',
                 fontSize: '11px'
               }}
               formatter={(value: number) => [formatNumber(value), 'Valor']}
             />
-            <Line 
-              type="monotone" 
-              dataKey="value" 
-              stroke="hsl(0, 0%, 98%)" 
+            <Line
+              type="monotone"
+              dataKey="value"
+              stroke="hsl(0, 0%, 98%)"
               strokeWidth={2}
               dot={{ fill: 'hsl(0, 0%, 98%)', strokeWidth: 1, r: 3 }}
               activeDot={{ r: 4, fill: 'hsl(0, 0%, 80%)' }}
