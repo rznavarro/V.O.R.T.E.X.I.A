@@ -8,50 +8,50 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark elegant palette with gold accents */
-    --background: 0 0% 8%;
-    --background-secondary: 0 0% 12%;
+    /* Pure black and white palette */
+    --background: 0 0% 5%;
+    --background-secondary: 0 0% 10%;
     --foreground: 0 0% 98%;
 
     /* Dark cards */
-    --card: 0 0% 12%;
-    --card-hover: 0 0% 16%;
+    --card: 0 0% 10%;
+    --card-hover: 0 0% 15%;
     --card-foreground: 0 0% 98%;
-    --card-border: 35 30% 25%;
+    --card-border: 0 0% 20%;
 
-    --popover: 0 0% 12%;
+    --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
-    /* Warm gold accent */
-    --primary: 35 70% 50%;
-    --primary-glow: 35 80% 60%;
-    --primary-foreground: 0 0% 8%;
+    /* White accent */
+    --primary: 0 0% 98%;
+    --primary-glow: 0 0% 100%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 0 0% 18%;
+    --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 35 60% 55%;
-    --accent-foreground: 0 0% 8%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 5%;
 
     --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 35 20% 22%;
-    --input: 0 0% 18%;
-    --ring: 35 70% 50%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 98%;
 
-    /* Elegant gradient variables */
-    --gradient-primary: linear-gradient(135deg, hsl(35 70% 50%), hsl(35 80% 60%));
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 12%), hsl(0 0% 16%));
-    --gradient-background: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 12%));
+    /* Gradient variables */
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 98%), hsl(0 0% 80%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 10%), hsl(0 0% 15%));
+    --gradient-background: linear-gradient(135deg, hsl(0 0% 5%), hsl(0 0% 10%));
     
-    /* Gold glow shadows */
-    --shadow-glow: 0 0 40px hsl(35 70% 50% / 0.2);
-    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
-    --shadow-card-hover: 0 8px 30px -8px hsl(35 70% 50% / 0.25);
+    /* Subtle shadows */
+    --shadow-glow: 0 0 40px hsl(0 0% 100% / 0.1);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.5);
+    --shadow-card-hover: 0 8px 30px -8px hsl(0 0% 100% / 0.1);
 
     /* Animation variables */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -59,21 +59,21 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Chart colors */
-    --chart-1: 35 70% 50%;
-    --chart-2: 35 60% 55%;
-    --chart-3: 35 50% 60%;
-    --chart-4: 35 40% 65%;
-    --chart-5: 35 30% 70%;
+    /* Chart colors - grayscale */
+    --chart-1: 0 0% 98%;
+    --chart-2: 0 0% 80%;
+    --chart-3: 0 0% 60%;
+    --chart-4: 0 0% 40%;
+    --chart-5: 0 0% 25%;
 
-    --sidebar-background: 0 0% 10%;
+    --sidebar-background: 0 0% 8%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 35 70% 50%;
-    --sidebar-primary-foreground: 0 0% 8%;
-    --sidebar-accent: 0 0% 16%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 15%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 35 20% 22%;
-    --sidebar-ring: 35 70% 50%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 0% 98%;
   }
 
   .dark {
