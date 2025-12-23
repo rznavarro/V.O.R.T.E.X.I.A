@@ -50,11 +50,11 @@ const Index = () => {
             <div className="flex items-center gap-3">
               <img 
                 src={vortexiaLogo} 
-                alt="Vortexia Logo" 
+                alt="VOX Logo" 
                 className="w-10 h-10 object-contain"
               />
               <h1 className="text-3xl font-serif font-semibold text-primary">
-                vortexia
+                VOX
               </h1>
             </div>
             
