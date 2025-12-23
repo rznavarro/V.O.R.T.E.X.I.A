@@ -62,9 +62,9 @@ const Index = () => {
       </header>
 
       {/* Main Dashboard */}
-      <main className="container mx-auto px-8 py-6">
+      <main className="container mx-auto px-4 py-4">
         {/* Metrics Grid - 5 main metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-1.5 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
           <DashboardCard
             title="Interesados"
             value={metrics?.interesados || 0}
@@ -97,26 +97,20 @@ const Index = () => {
           />
         </div>
 
-        {/* Charts and Foco Layout */}
-        <div className="grid grid-cols-3 gap-6">
-          {/* Charts Section - Left 2 columns */}
-          <div className="col-span-2">
-            <MetricsCharts metrics={metrics} />
-          </div>
+        {/* Charts Section */}
+        <MetricsCharts metrics={metrics} />
 
-          {/* Foco Section - Right column */}
-          <div className="flex flex-col gap-6">
-            <DashboardCard
-              title="Foco Central"
-              value={metrics?.focoCentral || "..."}
-              loading={loading}
-              className="h-48"
-            />
-          </div>
+        {/* Foco Section */}
+        <div className="mt-3">
+          <DashboardCard
+            title="Foco Central"
+            value={metrics?.focoCentral || "..."}
+            loading={loading}
+          />
         </div>
 
         {/* Voice Agent Section */}
-        <div className="mt-8">
+        <div className="mt-4">
           <VoiceAgent
             metrics={metrics}
             className="max-w-xs mx-auto"
@@ -125,7 +119,7 @@ const Index = () => {
 
         {/* Status Messages */}
         {error && (
-          <div className="mt-8 p-4 bg-destructive/10 border border-destructive/20 rounded-lg max-w-2xl mx-auto">
+          <div className="mt-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg max-w-2xl mx-auto">
             <p className="text-destructive text-center">{error}</p>
           </div>
         )}

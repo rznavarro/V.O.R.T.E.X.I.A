@@ -24,12 +24,12 @@ export function DashboardCard({
       className
     )}>
       {loading ? (
-        <div className="space-y-1 text-center">
-          <div className="h-3 bg-muted animate-pulse rounded w-16 mx-auto" />
-          <div className="h-6 bg-muted animate-pulse rounded w-12 mx-auto" />
+        <div className="space-y-1">
+          <div className="h-3 bg-muted animate-pulse rounded w-16" />
+          <div className="h-6 bg-muted animate-pulse rounded w-12" />
         </div>
       ) : (
-        <div className="space-y-0.5 text-center">
+        <div className="space-y-0.5">
           <p className={cn(
             "font-medium text-muted-foreground uppercase tracking-wide",
             compact ? "text-[10px]" : "text-xs"
