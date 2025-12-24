@@ -1,8 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import vortexiaLogo from "@/assets/vortexia-logo.webp";
 
 interface AccessCodeProps {
   onAccessGranted: () => void;
@@ -11,17 +9,29 @@ interface AccessCodeProps {
 export const AccessCode = ({ onAccessGranted }: AccessCodeProps) => {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (countdown === null) return;
+    
+    if (countdown === 0) {
+      onAccessGranted();
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setCountdown(countdown - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [countdown, onAccessGranted]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (code === "007") {
       setError("");
-      setLoading(true);
-      setTimeout(() => {
-        onAccessGranted();
-      }, 7000);
+      setCountdown(7);
     } else {
       setError("Código incorrecto");
     }
@@ -31,19 +41,14 @@ export const AccessCode = ({ onAccessGranted }: AccessCodeProps) => {
     <div className="min-h-screen bg-gradient-background flex items-center justify-center">
       <div className="bg-card border border-card-border rounded-2xl p-8 max-w-md w-full mx-4 shadow-card">
         <div className="flex flex-col items-center mb-8">
-          <img 
-            src={vortexiaLogo} 
-            alt="Vortexia Logo" 
-            className="w-24 h-24 object-contain mb-4"
-          />
           <h1 className="text-4xl font-serif font-semibold text-primary">
-            vortexia
+            VOX
           </h1>
         </div>
 
-        {loading ? (
+        {countdown !== null ? (
           <div className="flex flex-col items-center gap-4">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            <span className="text-6xl font-bold text-primary">{countdown}</span>
             <p className="text-muted-foreground text-center">
               Cargando dashboard...
             </p>
