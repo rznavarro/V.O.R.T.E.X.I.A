@@ -27,16 +27,16 @@ export function DashboardCard({
           <div className="h-6 bg-muted animate-pulse rounded w-12" />
         </div>
       ) : (
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           <p className={cn(
-            "font-medium text-muted-foreground uppercase tracking-wide",
-            compact ? "text-[10px]" : "text-xs"
+            "font-medium text-muted-foreground uppercase tracking-widest",
+            compact ? "text-[9px]" : "text-[10px]"
           )}>
             {title}
           </p>
           <p className={cn(
-            "font-bold text-foreground",
-            compact ? "text-lg" : (typeof value === "string" && value.length > 20 ? "text-sm" : "text-xl")
+            "font-serif font-semibold text-primary tracking-tight",
+            compact ? "text-2xl" : (typeof value === "string" && value.length > 20 ? "text-base" : "text-3xl")
           )}>
             {value}
           </p>

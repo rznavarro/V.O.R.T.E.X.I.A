@@ -87,8 +87,13 @@ const Index = () => {
           />
         </div>
 
+        {/* Separator */}
+        <div className="mt-10 mb-8 flex items-center justify-center">
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-border to-transparent" />
+        </div>
+
         {/* Foco Section with Voice Agent */}
-        <div className="mt-12 flex flex-col items-center">
+        <div className="flex flex-col items-center">
           <DashboardCard
             title="Foco Central"
             value={metrics?.focoCentral || "..."}
