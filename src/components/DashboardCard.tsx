@@ -1,4 +1,3 @@
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 interface DashboardCardProps {
@@ -17,10 +16,9 @@ export function DashboardCard({
   compact = false
 }: DashboardCardProps) {
   return (
-    <Card className={cn(
-      "border border-border bg-card",
-      "hover:bg-card-hover transition-all duration-200",
-      compact ? "p-3" : "p-4",
+    <div className={cn(
+      "text-center",
+      compact ? "py-2" : "py-3",
       className
     )}>
       {loading ? (
@@ -44,6 +42,6 @@ export function DashboardCard({
           </p>
         </div>
       )}
-    </Card>
+    </div>
   );
 }
