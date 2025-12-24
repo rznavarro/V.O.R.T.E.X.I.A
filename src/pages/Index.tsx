@@ -4,11 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { DashboardCard } from "@/components/DashboardCard";
 import { VoiceAgent } from "@/components/VoiceAgent";
 import { AccessCode } from "@/components/AccessCode";
-import { MetricsCharts } from "@/components/MetricsCharts";
 import { Button } from "@/components/ui/button";
 import { useAirtableData } from "@/hooks/useAirtableData";
 import { toast } from "@/hooks/use-toast";
-import vortexiaLogo from "@/assets/vortexia-logo.webp";
 
 const Index = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -37,14 +35,7 @@ const Index = () => {
       <header className="border-b border-border bg-card/50">
         <div className="container mx-auto px-4 py-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <img 
-                src={vortexiaLogo} 
-                alt="VOX Logo" 
-                className="w-5 h-5 object-contain"
-              />
-              <h1 className="text-lg font-bold text-foreground">VOX</h1>
-            </div>
+            <h1 className="text-lg font-bold text-foreground">VOX</h1>
             
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="sm" onClick={() => navigate("/settings")} className="h-7 w-7 p-0">
@@ -97,8 +88,6 @@ const Index = () => {
           />
         </div>
 
-        {/* Charts Section */}
-        <MetricsCharts metrics={metrics} />
 
         {/* Foco Section */}
         <div className="mt-3">
