@@ -52,9 +52,9 @@ const Index = () => {
       </header>
 
       {/* Main Dashboard */}
-      <main className="container mx-auto px-4 py-4">
+      <main className="container mx-auto px-4 py-8">
         {/* Metrics Grid - 5 main metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           <DashboardCard
             title="Interesados"
             value={metrics?.interesados || 0}
@@ -87,9 +87,8 @@ const Index = () => {
           />
         </div>
 
-
         {/* Foco Section with Voice Agent */}
-        <div className="mt-3 flex flex-col items-center">
+        <div className="mt-12 flex flex-col items-center">
           <DashboardCard
             title="Foco Central"
             value={metrics?.focoCentral || "..."}
@@ -97,7 +96,7 @@ const Index = () => {
           />
           
           {/* Voice Agent - Elegant button */}
-          <div className="mt-4">
+          <div className="mt-8">
             <elevenlabs-convai agent-id="agent_6301k8s56rrsf8h8djvcb44hv56s"></elevenlabs-convai>
           </div>
         </div>
