@@ -2,7 +2,6 @@ import { useState } from "react";
 import { RefreshCw, ExternalLink, Settings as SettingsIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { DashboardCard } from "@/components/DashboardCard";
-import { VoiceAgent } from "@/components/VoiceAgent";
 import { AccessCode } from "@/components/AccessCode";
 import { Button } from "@/components/ui/button";
 import { useAirtableData } from "@/hooks/useAirtableData";
@@ -89,21 +88,18 @@ const Index = () => {
         </div>
 
 
-        {/* Foco Section */}
-        <div className="mt-3">
+        {/* Foco Section with Voice Agent */}
+        <div className="mt-3 flex flex-col items-center">
           <DashboardCard
             title="Foco Central"
             value={metrics?.focoCentral || "..."}
             loading={loading}
           />
-        </div>
-
-        {/* Voice Agent Section */}
-        <div className="mt-4">
-          <VoiceAgent
-            metrics={metrics}
-            className="max-w-xs mx-auto"
-          />
+          
+          {/* Voice Agent - Elegant button */}
+          <div className="mt-4">
+            <elevenlabs-convai agent-id="agent_6301k8s56rrsf8h8djvcb44hv56s"></elevenlabs-convai>
+          </div>
         </div>
 
         {/* Status Messages */}
