@@ -149,3 +149,43 @@ All colors MUST be HSL.
     @apply bg-background text-foreground font-serif;
   }
 }
+/* Vortexia Futuristic Styles */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00bfff, transparent);
+  animation: scan-line 3s linear infinite;
+  z-index: 5;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Text glow effect */
+.text-glow {
+  text-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.8),
+    0 0 20px rgba(59, 130, 246, 0.6),
+    0 0 30px rgba(59, 130, 246, 0.4);
+}
+
+/* Vortexia color variables */
+:root {
+  --vortex-blue: #3b82f6;
+  --vortex-cyan: #06b6d4;
+  --vortex-blue-dark: #1e3a8a;
+}
